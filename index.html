@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Q4 Seatwork 1</title>
+    <style>
+
+        body { 
+            padding: 20px; 
+            background-color:aliceblue;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .form-container p:first-of-type {
+            margin-top: 0;
+        }
+
+        .form-container { 
+            background-color: #b4d2ec;
+            margin: 50px auto;
+            max-width: 500px; 
+            border: 1px solid #ccc; 
+            padding: 20px; 
+            border-radius: 8px;
+        }
+
+        input { 
+            display: block; 
+            margin-bottom: 10px; 
+            width: 100%; 
+            padding: 8px; 
+            box-sizing: border-box; 
+        }
+
+        button { 
+            width: 100%; 
+            padding: 10px; 
+            background-color: #007BFF; 
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+        }
+
+        button:hover { 
+            background-color: #0056b3; 
+        }
+        #message { 
+            margin-top: 10px; 
+            color: red; 
+            font-weight: bold; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>⋆˚࿔LOGIN FORM⋆˚࿔</h1>
+        <p>Welcome to my Page! The Username is "rubydabest" and The Password is "676767" Enjoy sir!!</p>
+        
+        <label for="user">Username:</label>
+        <input type="text" id="user" placeholder="Enter Username">
+
+        <label for="pass">Password:</label>
+        <input type="password" id="pass" placeholder="Enter Password">
+
+        <button onclick="checkLogin()">Login</button>
+        
+        <p id="message"></p>
+
+        <hr style= "border-top: 1px solid aliceblue;">
+
+        <a href="https://support.google.com/accounts/community-guide/278287042/i-forgot-my-google-gmail-password-%E2%80%94-frequently-asked-questions?hl=en">Forgot username/password?</a>
+
+
+    </div>
+
+    <script>
+ 
+        var C_Username = "rubydabest";
+        var C_Password = "676767";
+
+        var attempts = 0;
+        var maxAttempts = 3;
+
+        function checkLogin() {
+
+            var username = document.getElementById("user").value;
+            var password = document.getElementById("pass").value;
+            var msgDisplay = document.getElementById("message");
+
+            if (attempts >= maxAttempts) {
+                return;
+            }
+
+            if (username === C_Username && password === C_Password) {
+                msgDisplay.style.color = "green";
+                msgDisplay.innerHTML = "Login Successful!";
+                alert("Welcome, " + C_Username);
+            } else {
+                attempts++;
+                var remaining = maxAttempts - attempts;
+
+                if (attempts >= maxAttempts) {
+                    msgDisplay.style.color = "red";
+                    msgDisplay.innerHTML = "Account Locked. Too many failed attempts.";
+                    alert("ERROR! Try Again Later!");
+                    document.querySelector("button").disabled = true;
+                } else {
+                    msgDisplay.innerHTML = "Login Failed. Attempts Left: " + remaining;
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
